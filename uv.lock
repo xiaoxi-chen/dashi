@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.13"
 
 [[package]]
@@ -212,7 +212,7 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
-    { name = "dash", specifier = "~=3.0" },
+    { name = "dash", specifier = "~=3.3" },
     { name = "dash-bootstrap-components", specifier = "~=1.4" },
     { name = "flask", specifier = "~=3.1" },
     { name = "flask-caching", specifier = "~=2.4" },
@@ -222,7 +222,7 @@ requires-dist = [
     { name = "pandas", specifier = "~=2.2" },
     { name = "prometheus-flask-exporter", specifier = "~=0.22" },
     { name = "python-dotenv", specifier = "~=1.1" },
-    { name = "qc-etl", git = "https://github.com/oicr-gsi/qc-etl.git?tag=v1.50" },
+    { name = "qc-etl", git = "https://github.com/oicr-gsi/qc-etl.git?rev=ee583b5f87644e3481672221dd6722b62622b5f2" },
     { name = "sd-material-ui", specifier = "~=4.6" },
     { name = "werkzeug", specifier = "~=3.1" },
 ]
@@ -774,7 +774,7 @@ wheels = [
 [[package]]
 name = "qc-etl"
 version = "1.50"
-source = { git = "https://github.com/oicr-gsi/qc-etl.git?tag=v1.50#2fe1b5a65773075366ac65af8d13785808cd88ae" }
+source = { git = "https://github.com/oicr-gsi/qc-etl.git?rev=ee583b5f87644e3481672221dd6722b62622b5f2#ee583b5f87644e3481672221dd6722b62622b5f2" }
 dependencies = [
     { name = "beautifulsoup4" },
     { name = "crimson" },

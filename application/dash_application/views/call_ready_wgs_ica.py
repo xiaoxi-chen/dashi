@@ -101,11 +101,16 @@ ica_curated_columns = [
     ICA_COL.MeanCovGenome,
     ICA_COL.MeanCovFull,
     ICA_COL.MeanCovSub,
-    ICA_COL.FailedRegion,
+    ICA_COL.FailedRegionFull,
+    ICA_COL.FailedRegionSub,
     ICA_COL.PctGenome,
     ICA_COL.UniCov,
+    ICA_COL.TotalReads,
+    ICA_COL.TotalClusters,
     ICA_COL.PctMapped,
     ICA_COL.PctUnique,
+    ICA_COL.PctDuplicate,
+    ICA_COL.PctContamination,
     ICA_COL.MeanInsertLength,
     ICA_COL.MedInsertLength,
     ICA_COL.TiTvRatio,
@@ -114,6 +119,7 @@ ica_curated_columns = [
     ICA_COL.DupDelRatio,
     ICA_COL.Sex,
     ICA_COL.ObsSex,
+    ICA_COL.SexMatch,
 ]
 
 
@@ -284,12 +290,26 @@ def generate_mean_coverage_sub(df, graph_params):
     )
 
 
-def generate_failed_region(df, graph_params):
+def generate_failed_region_full(df, graph_params):
     return CallReadySubplot(
-        "Failed Region",
+        "Failed Region (Full)",
         df,
-        lambda d: d[ICA_COL.FailedRegion],
-        "",
+        lambda d: d[ICA_COL.FailedRegionFull],
+        "%",
+        graph_params["colour_by"],
+        graph_params["shape_by"],
+        graph_params["shownames_val"],
+        x_fn=lambda d: d[ICA_COL.DeID],
+        use_webgl=False,
+    )
+
+
+def generate_failed_region_sub(df, graph_params):
+    return CallReadySubplot(
+        "Failed Region (Sub)",
+        df,
+        lambda d: d[ICA_COL.FailedRegionSub],
+        "%",
         graph_params["colour_by"],
         graph_params["shape_by"],
         graph_params["shownames_val"],
@@ -345,6 +365,48 @@ def generate_pct_unique(df, graph_params):
         "% Unique Reads",
         df,
         lambda d: d[ICA_COL.PctUnique],
+        "%",
+        graph_params["colour_by"],
+        graph_params["shape_by"],
+        graph_params["shownames_val"],
+        x_fn=lambda d: d[ICA_COL.DeID],
+        use_webgl=False,
+    )
+
+
+def generate_total_clusters(df, graph_params):
+    return CallReadySubplot(
+        "Total Clusters",
+        df,
+        lambda d: d[ICA_COL.TotalClusters],
+        "# Clusters",
+        graph_params["colour_by"],
+        graph_params["shape_by"],
+        graph_params["shownames_val"],
+        x_fn=lambda d: d[ICA_COL.DeID],
+        use_webgl=False,
+    )
+
+
+def generate_pct_duplicate(df, graph_params):
+    return CallReadySubplot(
+        "% Duplicate Reads",
+        df,
+        lambda d: d[ICA_COL.PctDuplicate],
+        "%",
+        graph_params["colour_by"],
+        graph_params["shape_by"],
+        graph_params["shownames_val"],
+        x_fn=lambda d: d[ICA_COL.DeID],
+        use_webgl=False,
+    )
+
+
+def generate_pct_contamination(df, graph_params):
+    return CallReadySubplot(
+        "% Contamination",
+        df,
+        lambda d: d[ICA_COL.PctContamination],
         "%",
         graph_params["colour_by"],
         graph_params["shape_by"],
@@ -442,11 +504,15 @@ GRAPHS = [
     generate_mean_coverage_genome,
     generate_mean_coverage_full,
     generate_mean_coverage_sub,
-    generate_failed_region,
+    generate_failed_region_full,
+    generate_failed_region_sub,
     generate_pct_genome,
     generate_uniformity_coverage,
+    generate_total_clusters,
     generate_pct_mapped,
     generate_pct_unique,
+    generate_pct_duplicate,
+    generate_pct_contamination,
     generate_mean_insert_length,
     generate_median_insert_length,
     generate_ti_tv_ratio,

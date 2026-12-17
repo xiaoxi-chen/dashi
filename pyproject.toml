@@ -25,5 +25,4 @@ dependencies = [
 package = false
 
 [tool.uv.sources]
-qc-etl = { git = "https://github.com/oicr-gsi/qc-etl.git", tag = "v1.50" }
-
+qc-etl = { git = "https://github.com/oicr-gsi/qc-etl.git", rev = "ee583b5f87644e3481672221dd6722b62622b5f2" }
